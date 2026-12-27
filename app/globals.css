@@ -89,6 +89,7 @@ dialog img { width: 100%; height: auto; border: 1.5px solid var(--green); }
 .keyboard { display: grid; grid-template-columns: repeat(12, 1fr); gap: 40px 32px; }
 .keyboard > div { grid-column: span 5; }
 .keyboard > div:nth-child(4n + 2), .keyboard > div:nth-child(4n + 3) { grid-column: span 7; }
+.keyboard > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .keyboard h3 { font-size: 16px; line-height: 24px; margin-bottom: 12px; color: var(--green); }
 .keyboard ul { display: flex; flex-wrap: wrap; gap: 8px; }
 .keyboard li { font: 16px/24px var(--type); padding: 8px 14px 6px; border: 1.5px solid var(--ink); border-bottom-width: 6px; transition: transform 80ms, border-width 80ms, margin 80ms; }

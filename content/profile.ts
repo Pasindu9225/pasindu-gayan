@@ -39,6 +39,5 @@ export const skills = [
   { group: "Backend", keys: ["Spring Boot", "Spring Security", "Hibernate", "Node.js", "Express", "Flask", "REST APIs"] },
   { group: "Frontend", keys: ["React", "Next.js", "Vue", "Tailwind CSS", "three.js"] },
   { group: "Data", keys: ["MySQL", "PostgreSQL", "MongoDB", "Firebase", "Prisma", "Flyway"] },
-  { group: "Testing", keys: ["JUnit", "Testcontainers", "Vitest", "Playwright", "Postman"] },
-  { group: "Tools", keys: ["Git", "GitHub Actions", "Docker", "Linux", "Nginx", "Supabase", "Vercel"] },
+  { group: "Tools", keys: ["Git", "GitHub Actions", "Postman", "Docker", "Linux", "Nginx", "Supabase", "Vercel"] },
 ];
