@@ -9,6 +9,7 @@ export type Project = {
   live?: string;
   github?: string;
   art: ArtName;
+  /** Only featured projects are shown on the page. */
   featured?: boolean;
 };
 
@@ -139,7 +140,7 @@ type Row = {
 const hiddenRepos = /quiz-app|click-?ceylon|bakery|bms|clenic|clinic|pos(\/|$)|araliya|inntri|wilpattu|lms|my-todo/i;
 const spareArt: ArtName[] = ["photon", "tasks", "quiz", "image", "pos"];
 
-/** Joins the projects kept in code with the ones edited in the admin. Database text wins. */
+/** Joins the projects kept in code with the ones edited in the admin, and keeps the featured ones. Database text wins. */
 export function mergeProjects(rows: Row[]): Project[] {
   const left = [...rows];
   const known = entries.map(({ match, ...entry }): Project => {
@@ -162,10 +163,9 @@ export function mergeProjects(rows: Row[]): Project[] {
     body: r.description.trim(),
     tech: r.techStack, images: r.imageUrls,
     live: r.liveLink || undefined, github: r.githubLink || undefined,
-    art: spareArt[i % spareArt.length],
+    art: spareArt[i % spareArt.length], featured: true,
   }));
-  const all = [...known.filter((p) => p.featured), ...added, ...known.filter((p) => !p.featured)];
-  return all.map((p) => ({
+  return [...known, ...added].filter((p) => p.featured).map((p) => ({
     ...p,
     live: safe(p.live),
     github: p.github && !hiddenRepos.test(p.github) ? safe(p.github) : undefined,

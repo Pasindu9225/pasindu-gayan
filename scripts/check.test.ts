@@ -5,20 +5,27 @@ import { test } from "node:test";
 import { entries, mergeProjects } from "../content/projects.ts";
 import { checkPassword } from "../lib/password.ts";
 
+const shown = entries.filter((e) => e.featured).length;
+
 const row = (title: string, more = {}) => ({
   title, description: "From admin. More.", imageUrls: ["a.png"], techStack: ["X"], liveLink: "", githubLink: "", ...more,
 });
 
 test("admin text replaces the built-in text, without duplicates", () => {
   const all = mergeProjects([row("Cotton Bloom - Full Stack E-Commerce Platform")]);
-  assert.equal(all.length, entries.length);
+  assert.equal(all.length, shown);
   assert.equal(all.find((p) => p.name === "Cotton Bloom")?.body, "From admin. More.");
 });
 
 test("a new admin project is added", () => {
   const all = mergeProjects([row("Brand new")]);
-  assert.equal(all.length, entries.length + 1);
+  assert.equal(all.length, shown + 1);
   assert.equal(all.find((p) => p.name === "Brand new")?.line, "From admin.");
+});
+
+test("projects that are not featured stay off the page", () => {
+  const all = mergeProjects([row("Quiz platform"), row("Clinic-Mate")]);
+  assert.equal(all.length, shown);
 });
 
 test("private repo links and unsafe links never show", () => {

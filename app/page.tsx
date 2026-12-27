@@ -1,8 +1,8 @@
 import Boot from "@/components/site/Boot";
 import Clock from "@/components/site/Clock";
 import ContactForm from "@/components/site/ContactForm";
+import CopyEmail from "@/components/site/CopyEmail";
 import Portrait from "@/components/site/Portrait";
-import StripeName from "@/components/site/StripeName";
 import Typed, { TypedHeading } from "@/components/site/Typed";
 import Work from "@/components/site/Work";
 import { background, experience, profile, skills } from "@/content/profile";
@@ -117,8 +117,15 @@ export default async function Home() {
       </main>
 
       <footer className="page">
-        <StripeName text={profile.name} />
-        <p>© {new Date().getFullYear()} {profile.name}. IBM VGA font by <a href="https://int10h.org/oldschool-pc-fonts/">VileR</a>, CC BY-SA 4.0.</p>
+        <div className="keys">
+          <a className="key" href={resume} download>Download resume</a>
+          <CopyEmail email={profile.email} />
+          <a className="key" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+          <a className="key" href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
+          <a className="key space" href="#top">Back to top</a>
+        </div>
+        <p>© {new Date().getFullYear()} {profile.name}</p>
+        <p>IBM VGA font by <a href="https://int10h.org/oldschool-pc-fonts/">VileR</a>, CC BY-SA 4.0.</p>
       </footer>
     </>
   );

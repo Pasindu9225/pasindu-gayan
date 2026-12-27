@@ -26,7 +26,7 @@ nav a:focus-visible { outline-offset: -5px; }
 
 .page { width: min(1160px, 100% - var(--edge) * 2); margin-inline: auto; }
 .page section { padding-block: 72px; }
-h3, h4, .typed, .btn, .when, .panel strong, .more strong { font-family: var(--type); font-weight: 400; }
+h3, h4, .typed, .btn, .when, .panel strong { font-family: var(--type); font-weight: 400; }
 /* Eight-bar letters: --bar is the height of one bar, and the letter size follows from it. */
 h1, h2 { --bar: 3px; font: 800 calc(var(--bar) * 21.1)/calc(var(--bar) * 24) var(--slab), serif; text-transform: uppercase; -webkit-mask: linear-gradient(#000 50%, transparent 0) 0 .057em / 100% calc(var(--bar) * 2); mask: linear-gradient(#000 50%, transparent 0) 0 .057em / 100% calc(var(--bar) * 2); }
 h2 { margin-bottom: 32px; }
@@ -60,16 +60,10 @@ h1 { --bar: 5px; }
 .panel .screen { width: 100%; height: 280px; margin-bottom: 20px; }
 .panel strong { font-size: 32px; line-height: 32px; margin-bottom: 8px; }
 .panel span { color: var(--soft); max-width: 52ch; }
-.panel:hover, .more button:hover { background: var(--wash); }
-.panel:hover span, .more button:hover span { color: var(--ink); }
+.panel:hover { background: var(--wash); }
+.panel:hover span { color: var(--ink); }
 .panel:focus-visible { outline-offset: -6px; }
 .page h3:not(.panel *, .jobs *, .keyboard *, dialog *) { margin: 64px 0 24px; }
-.more { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; }
-.more li { display: flex; align-items: center; gap: 12px; }
-.more button { flex: 1; display: grid; grid-template-columns: 112px 1fr; gap: 18px; align-items: center; text-align: left; padding: 8px; }
-.more .screen { width: 112px; height: 72px; }
-.more strong { display: block; font-size: 16px; line-height: 24px; }
-.more span span { display: block; font-size: 14px; line-height: 1.5; color: var(--soft); }
 
 dialog { width: min(860px, 100% - 32px); max-height: calc(100dvh - 48px); margin: auto; padding: 0; color: var(--ink); background: var(--paper); border: 2px solid var(--green); overscroll-behavior: contain; }
 dialog::backdrop { background: rgb(3 16 6 / .72); }
@@ -116,12 +110,15 @@ dialog img { width: 100%; height: auto; border: 1.5px solid var(--green); }
 .login .form { width: min(360px, 100vw - 48px); }
 .login h1 { --bar: 2px; }
 
-footer.page { padding: 48px 0 72px; }
-footer.page { container-type: inline-size; }
-.stripe-name { --ems: 8.2; display: grid; font: 800 calc(100cqw / var(--ems))/1.138 var(--slab), serif; text-transform: uppercase; white-space: nowrap; color: var(--green); overflow-x: clip; }
-.stripe-name span { grid-area: 1 / 1; --at: calc(.2465em + var(--i) * .0948em); clip-path: inset(var(--at) 0 calc(1.0906em - var(--at))); transition: transform 900ms cubic-bezier(.16, 1, .3, 1) calc(var(--i) * 60ms); }
-.stripe-name[data-apart] span { transform: translateX(calc(var(--from) * 101%)); transition: none; }
-footer p { font-size: 14px; color: var(--soft); margin-top: 24px; }
+/* The footer is a keyboard: keys sink when pressed, and the space bar goes back to the top. */
+footer.page { padding: 24px 0 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 32px; }
+.keys { width: 100%; display: grid; grid-template-columns: 4fr 3fr 3fr 3fr; gap: 20px 14px; padding: 28px 28px 36px; background: var(--wash); clip-path: polygon(28px 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%, 0 28px); }
+.page .keys .key { align-content: start; font: 16px/24px var(--type); text-align: left; text-decoration: none; padding: 14px 18px 34px; color: var(--ink); background: var(--paper); border: 1.5px solid var(--green); box-shadow: 0 8px 0 var(--green); transition: transform 90ms, box-shadow 90ms; }
+.page .keys .space { grid-column: 1 / -1; justify-self: center; width: 62%; text-align: center; padding-block: 16px; }
+.page .keys .key:hover { transform: translateY(3px); box-shadow: 0 5px 0 var(--green); color: var(--green); background: var(--paper); }
+.page .keys .key:active { transform: translateY(8px); box-shadow: 0 0 0 var(--green); }
+.page .keys .key:focus-visible { outline-offset: -7px; }
+footer p { font-size: 14px; color: var(--soft); }
 
 .boot { display: none; }
 [data-boot] .boot { position: fixed; inset: 0; z-index: 50; background: #fff; display: grid; grid-template-rows: 1fr auto; transition: opacity 450ms 150ms; }
@@ -144,20 +141,22 @@ footer p { font-size: 14px; color: var(--soft); margin-top: 24px; }
   h2 { --bar: 2px; }
   .typed { font-size: 16px; line-height: 24px; min-height: 24px; }
   nav a { padding: 0 10px; }
-  .panels, .keyboard, .more, .jobs article, .background, .contact { grid-template-columns: 1fr; }
+  .panels, .keyboard, .jobs article, .background, .contact { grid-template-columns: 1fr; }
   .panel:nth-child(n), .keyboard > div:nth-child(n) { grid-column: 1 / -1; }
   .panel .screen { height: 200px; }
   .jobs article { gap: 4px; }
   .certificates { columns: 1; }
-  .more li { display: block; }
-  .more li > a { display: inline-block; margin: 0 0 8px 138px; }
   .contact { gap: 32px; }
+  .keys { grid-template-columns: 7fr 6fr; column-gap: 10px; padding: 28px 12px 36px; }
+  .page .keys .key { padding: 14px 12px 26px; }
+  .page .keys .space { width: 100%; padding-block: 16px; }
+  footer.page { gap: 20px; }
   dialog article { padding: 0 16px 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .cursor { animation: none; }
-  .keyboard li { transition: none; }
+  .keyboard li, .page .keys .key { transition: none; }
 }
 @media print {
   .untyped { visibility: visible; }

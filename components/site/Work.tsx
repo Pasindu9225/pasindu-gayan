@@ -14,7 +14,7 @@ export default function Work({ projects }: { projects: Project[] }) {
   return (
     <>
       <div className="panels">
-        {projects.filter((p) => p.featured).map((p) => (
+        {projects.map((p) => (
           <button key={p.name} type="button" className="panel" onClick={() => show(p)}>
             <Screen name={p.art} />
             <strong>{p.name}</strong>
@@ -22,19 +22,6 @@ export default function Work({ projects }: { projects: Project[] }) {
           </button>
         ))}
       </div>
-
-      <h3>More projects</h3>
-      <ul className="more">
-        {projects.filter((p) => !p.featured).map((p) => (
-          <li key={p.name}>
-            <button type="button" onClick={() => show(p)}>
-              <Screen name={p.art} dot={4} />
-              <span><strong>{p.name}</strong><span>{p.line}</span></span>
-            </button>
-            {p.github && <a href={p.github} target="_blank" rel="noreferrer" aria-label={`${p.name} on GitHub`}>GitHub</a>}
-          </li>
-        ))}
-      </ul>
 
       <dialog ref={dialog} aria-labelledby="project-name" onClose={() => setOpen(undefined)}
         onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}>
