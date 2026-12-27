@@ -1,91 +1,33 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script"; // <--- Added this import for the SEO script
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { IBM_Plex_Mono, Roboto_Slab } from "next/font/google";
+import { bootScript } from "@/components/site/boot-script";
+import { profile } from "@/content/profile";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
-import AntigravityBackground from "../components/AntigravityBackground";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const vga = localFont({ src: "./fonts/WebPlus_IBM_VGA_8x16.woff", variable: "--vga", display: "block" });
+const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "600"], variable: "--plex" });
+const slab = Roboto_Slab({ subsets: ["latin"], weight: "800", variable: "--slab" });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const title = `${profile.name}, full-stack developer`;
 
 export const metadata: Metadata = {
-  // 1. Domain Base
-  metadataBase: new URL('https://www.pasindukawshalya.tech'),
-
-  title: "Pasindu Gayan | Portfolio",
-  description: "Full Stack Developer engineering Scalable SaaS & E-Commerce solutions.",
-
-  // 2. Keywords
-  keywords: ["Pasindu Gayan", "Portfolio", "Full Stack Developer", "Software Engineer", "Sri Lanka", "Next.js"],
-
-  // 3. Verification Code (Kept yours)
-  verification: {
-    google: 'yHNQLjsgrmRPfF3IFQ-n9sHZgnJ4HH6dOIMVDC17Mqs',
-  },
-
-  // 4. OpenGraph
-  openGraph: {
-    title: "Pasindu Gayan | Portfolio",
-    description: "Full Stack Developer engineering Scalable SaaS & E-Commerce solutions.",
-    url: 'https://www.pasindukawshalya.tech',
-    siteName: 'Pasindu Gayan',
-    locale: 'en_US',
-    type: 'website',
-  },
+  metadataBase: new URL(siteUrl),
+  title,
+  description: profile.intro,
+  alternates: { canonical: "/" },
+  verification: { google: "yHNQLjsgrmRPfF3IFQ-n9sHZgnJ4HH6dOIMVDC17Mqs" },
+  openGraph: { title, description: profile.intro, url: "/", siteName: profile.name, type: "website" },
+  twitter: { card: "summary_large_image" },
 };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-
-  // Define Structured Data (JSON-LD) for Google
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'Pasindu Gayan',
-    url: 'https://www.pasindukawshalya.tech',
-    image: 'https://www.pasindukawshalya.tech/opengraph-image.png',
-    jobTitle: 'Full Stack Developer',
-    description: 'Full Stack Developer engineering Scalable SaaS & E-Commerce solutions.',
-    address: {
-      '@type': 'PostalAddress',
-      addressCountry: 'Sri Lanka'
-    },
-    sameAs: [
-      'https://github.com/pasindugayan', // Make sure these match your real profiles
-      'https://www.linkedin.com/in/pasindugayan'
-    ]
-  };
-
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // FIX: Added suppressHydrationWarning
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased text-brand-dark bg-brand-cream`}
-      >
-        {/* SEO Script Injection */}
-        <Script
-          id="json-ld"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-
-        {/* The Physics Canvas Grid */}
-        <AntigravityBackground />
-
-        {/* Main Content */}
-        <div className="relative z-10">
-          {children}
-        </div>
-      </body>
+    <html lang="en" className={`${vga.variable} ${plex.variable} ${slab.variable}`} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: bootScript }} /></head>
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
+import { denyUnlessAdmin } from "@/lib/auth";
 import prisma from "@/lib/db";
 
 // GET: Fetch all messages (Admin)
 export async function GET() {
+    const denied = await denyUnlessAdmin();
+    if (denied) return denied;
     try {
         const messages = await prisma.message.findMany({
             orderBy: { createdAt: 'desc' },
@@ -17,17 +20,23 @@ export async function GET() {
 export async function POST(request: Request) {
     try {
         const body = await request.json();
-        const { name, email, message } = body;
+        const name = String(body.name ?? "").trim();
+        const email = String(body.email ?? "").trim();
+        const message = String(body.message ?? "").trim();
 
-        if (!name || !email || !message) {
-            return NextResponse.json({ error: "All fields are required" }, { status: 400 });
+        // Hidden field that only bots fill in.
+        if (body.website) return NextResponse.json({ success: true });
+
+        if (!name || !message || !/^\S+@\S+\.\S+$/.test(email)) {
+            return NextResponse.json({ error: "Enter your name, a valid email and a message." }, { status: 400 });
+        }
+        if (name.length > 100 || email.length > 200 || message.length > 4000) {
+            return NextResponse.json({ error: "That message is too long. Keep it under 4,000 characters." }, { status: 400 });
         }
 
-        const newMessage = await prisma.message.create({
-            data: { name, email, message },
-        });
+        await prisma.message.create({ data: { name, email, message } });
 
-        return NextResponse.json({ success: true, data: newMessage });
+        return NextResponse.json({ success: true });
     } catch (error) {
         return NextResponse.json({ error: "Failed to send message" }, { status: 500 });
     }
@@ -35,6 +44,8 @@ export async function POST(request: Request) {
 
 // DELETE: Remove a message (Admin)
 export async function DELETE(request: Request) {
+    const denied = await denyUnlessAdmin();
+    if (denied) return denied;
     try {
         const { searchParams } = new URL(request.url);
         const id = searchParams.get("id");

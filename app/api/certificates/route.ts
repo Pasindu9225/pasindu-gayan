@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
+import { denyUnlessAdmin } from "@/lib/auth";
 import prisma from "@/lib/db";
 
 // GET: Fetch all certificates
@@ -13,6 +15,8 @@ export async function GET() {
 
 // POST: Create a new certificate
 export async function POST(request: Request) {
+    const denied = await denyUnlessAdmin();
+    if (denied) return denied;
     try {
         const body = await request.json();
         const { title, issuer, imageUrl, verifyLink, description, issuedAt } = body;
@@ -27,6 +31,7 @@ export async function POST(request: Request) {
                 issuedAt: issuedAt ? new Date(issuedAt) : new Date(),
             },
         });
+        revalidatePath("/");
 
         return NextResponse.json(newCert, { status: 201 });
     } catch (error) {
@@ -36,6 +41,8 @@ export async function POST(request: Request) {
 
 // PUT: Update a certificate
 export async function PUT(request: Request) {
+    const denied = await denyUnlessAdmin();
+    if (denied) return denied;
     try {
         const body = await request.json();
         const { id, title, issuer, imageUrl, verifyLink, description, issuedAt } = body;
@@ -53,6 +60,7 @@ export async function PUT(request: Request) {
                 issuedAt: issuedAt ? new Date(issuedAt) : undefined,
             },
         });
+        revalidatePath("/");
 
         return NextResponse.json(updatedCert);
     } catch (error) {
@@ -62,12 +70,15 @@ export async function PUT(request: Request) {
 
 // DELETE: Remove a certificate
 export async function DELETE(request: Request) {
+    const denied = await denyUnlessAdmin();
+    if (denied) return denied;
     try {
         const { searchParams } = new URL(request.url);
         const id = searchParams.get("id");
         if (!id) return NextResponse.json({ error: "ID required" }, { status: 400 });
 
         await prisma.certificate.delete({ where: { id } });
+        revalidatePath("/");
         return NextResponse.json({ success: true });
     } catch (error) {
         return NextResponse.json({ error: "Delete failed" }, { status: 500 });

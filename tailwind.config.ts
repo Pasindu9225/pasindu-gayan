@@ -9,14 +9,14 @@ const config: Config = {
         extend: {
             colors: {
                 brand: {
-                    emerald: "#064E3B",   // Deep Royal Green (Text/Buttons)
-                    dark: "#022C22",      // Almost Black Green (Footer/Contrast)
-                    gold: "#C5A059",      // Muted Metallic Gold (Borders/Icons)
-                    cream: "#FAFAF9",     // Warm White Background
+                    emerald: "#14612B",
+                    dark: "#0B120D",
+                    gold: "#249A42",
+                    cream: "#FFFFFF",
                 },
             },
             fontFamily: {
-                sans: ['var(--font-geist-sans)', 'sans-serif'],
+                sans: ['var(--plex)', 'monospace'],
             },
         },
     },
