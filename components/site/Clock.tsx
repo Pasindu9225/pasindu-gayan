@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 const format = new Intl.DateTimeFormat("sv-SE", { dateStyle: "short", timeStyle: "medium", timeZone: "Asia/Colombo" });
 
-/** Date and time in Sri Lanka, shown above the menu. */
+/** Date and time in Sri Lanka, shown in the menu bar. */
 export default function Clock() {
   const [now, setNow] = useState("");
   useEffect(() => {

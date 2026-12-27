@@ -1,0 +1,7 @@
+Credits
+
+IBM VGA 8x16 font (WebPlus_IBM_VGA_8x16)
+From The Ultimate Oldschool PC Font Pack by VileR
+Source: https://int10h.org/oldschool-pc-fonts/
+License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/

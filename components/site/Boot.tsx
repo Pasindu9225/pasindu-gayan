@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { dust, prefersStill, textDots } from "./dust";
 
-
 export default function Boot({ name, projects }: { name: string; projects: number }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const skip = useRef<() => void>(() => {});

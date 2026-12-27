@@ -1,22 +1,22 @@
 export type Dots = { width: number; height: number; points: number[] }; // points = x, y, brightness
 
-/** Turns text into dots in the eight-bar lettering: capitals 30 dots tall, each bar and each gap 2 dots. */
+/** Turns text into dots in the VGA font, three dots to each of its pixels. */
 export async function textDots(text: string, family: string): Promise<Dots> {
-  const font = `800 42.2px ${family}`, words = text.toUpperCase();
-  await document.fonts.load(font, words);
+  const font = `48px ${family}`;
+  await document.fonts.load(font, text);
   const c = document.createElement("canvas");
   const g = c.getContext("2d", { willReadFrequently: true })!;
   g.font = font;
-  c.width = Math.ceil(g.measureText(words).width);
-  c.height = 30;
+  c.width = Math.ceil(g.measureText(text).width);
+  c.height = 48;
   g.font = font;
-  g.fillText(words, 0, 30);
-  const { data } = g.getImageData(0, 0, c.width, 30);
+  g.fillText(text, 0, 36);
+  const { data } = g.getImageData(0, 0, c.width, 48);
   const points: number[] = [];
-  for (let y = 0; y < 30; y++)
+  for (let y = 0; y < 48; y++)
     for (let x = 0; x < c.width; x++)
-      if (y % 4 < 2 && data[(y * c.width + x) * 4 + 3] > 110) points.push(x, y, 1);
-  return { width: c.width, height: 30, points };
+      if (data[(y * c.width + x) * 4 + 3] > 110) points.push(x, y, 1);
+  return { width: c.width, height: 48, points };
 }
 
 type Options = { colours: string[]; still: boolean; fit?: number; pointer?: boolean };

@@ -2,6 +2,7 @@ import Boot from "@/components/site/Boot";
 import Clock from "@/components/site/Clock";
 import ContactForm from "@/components/site/ContactForm";
 import CopyEmail from "@/components/site/CopyEmail";
+import Menu from "@/components/site/Menu";
 import Portrait from "@/components/site/Portrait";
 import Typed, { TypedHeading } from "@/components/site/Typed";
 import Work from "@/components/site/Work";
@@ -27,10 +28,8 @@ export default async function Home() {
       <Boot name={profile.name} projects={projects.length} />
       <a className="skip" href="#main">Skip to content</a>
       <header className="top">
+        <Menu />
         <Clock />
-        <nav aria-label="Main">
-          <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
-        </nav>
       </header>
 
       <main id="main" className="page">
@@ -125,7 +124,7 @@ export default async function Home() {
           <a className="key space" href="#top">Back to top</a>
         </div>
         <p>© {new Date().getFullYear()} {profile.name}</p>
-        <p>IBM VGA font by <a href="https://int10h.org/oldschool-pc-fonts/">VileR</a>, CC BY-SA 4.0.</p>
+        <p><a href="/credits.txt">Credits</a></p>
       </footer>
     </>
   );
