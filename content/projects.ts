@@ -34,7 +34,7 @@ export const entries: Entry[] = [
     line: "Travel booking for Sri Lanka: stays, local guides and experiences.",
     body: "Guests search with filters and a map, compare full prices and send a booking request. Owners manage rooms, prices, photos and bookings, and an admin panel handles listings, payments, reviews and commission.\n\nEvery table is protected with Row Level Security, and plan limits are checked in both the app and the database.",
     tech: ["Next.js 15", "TypeScript", "Supabase", "Tailwind CSS", "Leaflet", "Zod", "Vitest", "Playwright"],
-    images: shot("click-ceylon"), live: "https://click-ceylon.vercel.app",
+    images: shot("click-ceylon"), live: "https://clickceylon.com/",
   },
   {
     name: "3D Warehouse", art: "warehouse", featured: true,
